@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuenta Regresiva</title>
+
+<style>
+body{
+    margin:0;
+    background:transparent;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color:#1a1a1a;
+}
+
+.countdown{
+    display:flex;
+    gap:40px;
+    text-align:center;
+}
+
+.time-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.number{
+    font-size:4rem;
+    font-weight:300;
+    line-height:1;
+}
+
+.label{
+    margin-top:8px;
+    font-size:0.85rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="countdown">
+    <div class="time-box">
+        <div class="number" id="days">0</div>
+        <div class="label">Días</div>
+    </div>
+
+```
+<div class="time-box">
+    <div class="number" id="hours">0</div>
+    <div class="label">Horas</div>
+</div>
+
+<div class="time-box">
+    <div class="number" id="minutes">0</div>
+    <div class="label">Minutos</div>
+</div>
+
+<div class="time-box">
+    <div class="number" id="seconds">0</div>
+    <div class="label">Segundos</div>
+</div>
+```
+
+</div>
+
+<script>
+const targetDate = new Date("October 10, 2026 19:30:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
